@@ -1,0 +1,8 @@
+# Secrets & runtime state — never commit
+threads_token.json
+agent_state.json
+inbound_queue.jsonl
+inbound_queue.processing
+.env
+__pycache__/
+*.pyc
