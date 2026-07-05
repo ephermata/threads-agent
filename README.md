@@ -32,3 +32,22 @@ every post/reply waits for manual confirmation at the worker console.
 
 **Never commit** `threads_token.json`, `agent_state.json`, or the inbound queue
 files (already in `.gitignore`) — the token file contains your live access token.
+
+## Deploying on EC2 (Amazon Linux 2023)
+
+A ready-made kit lives in `deploy/`:
+
+```
+git clone https://github.com/ephermata/threads-agent.git
+cd threads-agent
+bash deploy/bootstrap.sh agent.yourdomain.com
+```
+
+The script installs Python 3.11 + tmux, creates a venv, installs Caddy as a
+static binary (not in AL2023 repos), writes the Caddyfile and systemd units
+(`caddy`, `threads-serve`), and adds the weekly token-refresh cron. It then
+prints the remaining manual steps: open ports 80/443 in the security group,
+point DNS (use an Elastic IP), fill in `.env` from `deploy/env.example`, run
+the one-time OAuth, and start the worker in tmux for the interactive approval
+console. The webhook receiver runs under systemd; the worker runs in tmux so
+you can approve drafts from any SSH session (`tmux attach -t agent`).

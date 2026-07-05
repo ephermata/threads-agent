@@ -1,0 +1,5 @@
+# Caddy reverse proxy: terminates TLS (auto Let's Encrypt) and forwards
+# the Meta webhook traffic to the Flask receiver on localhost:8000.
+AGENT_DOMAIN {
+	reverse_proxy 127.0.0.1:8000
+}

@@ -1,0 +1,15 @@
+[Unit]
+Description=Threads agent webhook receiver
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ec2-user
+WorkingDirectory=APP_DIR
+EnvironmentFile=APP_DIR/.env
+ExecStart=APP_DIR/.venv/bin/python agent/threads_deploy.py serve
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
